@@ -1,0 +1,505 @@
+
+body{
+    background-color: rgb(255, 255, 255);
+    padding: 0;
+    margin: 0;
+}
+
+nav{
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    background: rgb(59, 120, 54); 
+    z-index: 999; 
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+            font-size: 1.5rem;
+            color: rgb(255, 239, 8); /* warna kopi */
+            font-style: italic; /* bikin miring */
+            transform: rotate(-3deg); /* agak miring ke kiri */
+            text-shadow: 2px 4px 6px rgb(0, 0, 0); /* bayangan hitam lembut */
+            transition: transform 0.3s ease;
+        }
+
+        h2:hover {
+            transform: rotate(0deg) scale(1.05); /* lurus dan sedikit membesar pas hover */
+        }
+
+    
+}
+a {
+    text-decoration: none;
+    color: black;
+    display: inline-block; 
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: rgb(255, 239, 8);
+    transform: translateY(-2px);
+}
+
+.hero {
+    height: 90vh;
+    padding-top: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* biar isi pas di tengah vertikal */
+
+    /* 🔹 Background gambar + overlay transparan */
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+        url('images/bijikopi.jpg') center/cover no-repeat; /* ganti 'gambar-bg.jpg' dengan nama file kamu */
+
+    background-attachment: fixed; /* efek paralaks ringan */
+    color: white; /* biar teks kebaca di atas gambar */
+    text-align: center;
+}
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* 🔹 Subjudul */
+.hero h2 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+    color: #f2f2f2;
+}
+
+/* 🔹 Paragraf */
+.hero p {
+    max-width: 650px;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    color: #ffffff;
+    line-height: 1.5;
+}
+.hero button {
+    background-color:rgb(59, 120, 54);  /* hijau lembut */
+    color: rgb(255, 239, 8);;
+    font-size: 1.2rem; /* ukuran teks lebih besar */
+    font-weight: 600;
+    padding: 14px 35px; /* bikin tombol lebih besar */
+    border: none;
+    border-radius: 30px; /* sudut melengkung */
+    cursor: pointer;
+    transition: all 0.3s ease; /* animasi halus */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* sedikit bayangan */
+}
+
+/* Efek hover saat diarahkan kursor */
+.hero button:hover {
+    background-color: #27ae60; /* hijau lebih tua saat hover */
+    transform: scale(1.05); /* sedikit membesar saat hover */
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.hero2 {
+    background-color: #c0b8b8;
+    padding: 100px 0;
+    color: rgb(79, 47, 47);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden; /* cegah keluar kanan */
+}
+
+.hero2 .panel-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 400px;
+    overflow: hidden; /* ini penting biar efek hover gak keluar */
+    border-radius: 0px;
+    gap: 10px;
+}
+
+.hero2 .panel {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    color: #fff;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* biar ujung kanan & kiri tetap rapi */
+.hero2 .panel:first-child {
+    margin-left: 0;
+}
+
+.hero2 .panel:last-child {
+    margin-right: 0;
+}
+
+/* judul panel */
+.hero2 .panel h3 {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.4rem;
+    opacity: 0.9;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* teks deskripsi */
+.hero2 .panel p {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    max-width: 250px;
+    text-align: center;
+    font-size: 1rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* efek hover — rapi tanpa keluar container */
+.hero2 .panel:hover {
+    flex: 3;
+    filter: brightness(1.15);
+    z-index: 2;
+    transform: scale(1.01); /* kecilin dikit biar gak keluar */
+    border-color: #fff;
+}
+
+.hero2 .panel:hover p {
+    opacity: 1;
+}
+
+/* panel lain mengecil dan agak gelap saat salah satu dihover */
+.hero2 .panel-container:hover .panel:not(:hover) {
+    flex: 0.8;
+    filter: brightness(0.7);
+}
+
+
+.hero3 {
+    background-color: #3e2723; /* coklat tua seperti biji kopi */
+    color: #fff;
+    text-align: center;
+    padding: 100px 60px;
+    border-radius: 25px;
+    max-width: 1100px;
+    margin: 100px auto;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Judul section */
+.hero3 h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffcc80; /* warna emas kopi */
+}
+
+/* List promo */
+.hero3 ul {
+    list-style: none; /* hilangin bullet bawaan */
+    padding: 0;
+    margin: 0;
+}
+
+/* Item promo */
+.hero3 li {
+    background-color: #5d4037; /* coklat sedang */
+    margin: 20px auto;
+    padding: 20px 30px;
+    border-radius: 15px;
+    max-width: 750px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+/* Efek hover */
+.hero3 li:hover {
+    background-color: #6d4c41;
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* HERO 4 - Fitur Unggulan */
+#fitur {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+  padding: 80px 20px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+#fitur h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+
+#fitur ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#fitur ul li {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 25px 30px;
+  width: 260px;
+  font-size: 1rem;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+#fitur ul li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+  background: #e9f7ef;
+  color: #1b5e20;
+}
+
+/* 🌟 HERO 5 - Testimoni */
+#testimoni {
+  background: linear-gradient(135deg, #ffffff, #f1f8e9);
+  padding: 80px 40px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: #2e2e2e;
+}
+
+/* Judul */
+#testimoni h2 {
+  font-size: 2rem;
+  color: #1b5e20;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+}
+
+#testimoni h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #66bb6a;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+/* Area Testimoni */
+.testi {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Setiap testimoni */
+.testi p {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  padding: 25px 30px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek hover kekinian */
+.testi p:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Nama */
+.testi strong {
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ☕ HERO 5 - Testimoni */
+#testimoni {
+  background: linear-gradient(180deg, #fffbea, #fff3d0);
+  padding: 100px 40px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: #3e2723;
+}
+
+#testimoni h2 {
+  font-size: 2.2rem;
+  color: #ffb300; /* kuning khas kopi */
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+#testimoni h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #ffca28;
+  margin: 12px auto 0;
+  border-radius: 3px;
+}
+
+/* Container fleksibel */
+.testi-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* Card testimoni */
+.testi-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  padding: 35px 25px 30px;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.testi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+/* Avatar */
+.testi-card .avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffb300;
+  margin-bottom: 15px;
+}
+
+/* Teks testimoni */
+.testi-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #5d4037;
+  margin-bottom: 15px;
+}
+
+.testi-card h4 {
+  font-weight: 600;
+  color: #ffb300;
+  font-size: 1rem;
+}
+
+footer {
+  background-color: #fff9e6; /* nuansa kuning kopi lembut */
+  color: #3a2c0a;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Poppins', sans-serif;
+  border-top: 4px solid #f9b233; /* garis aksen kuning */
+}
+
+footer h2 {
+  color: #2b1b0e;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+footer p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+footer a {
+  color: #d99000;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  color: #a86c00;
+}
+
+footer hr {
+  width: 60%;
+  margin: 25px auto;
+  border: 0;
+  border-top: 2px solid #f1c232;
+}
+
+footer .copy {
+  font-size: 14px;
+  color: #7a6a3a;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25D366;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background-color: #20b858;
+}
+
+
+
+
+
+
+
+
+
